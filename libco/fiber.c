@@ -25,8 +25,8 @@ cothread_t co_active() {
 }
 
 cothread_t co_derive(void* memory, unsigned int heapsize, void (*coentry)(void)) {
-  /* Windows fibers do not allow users to supply their own memory */
-  return (cothread_t)0;
+  (void)memory;
+  return co_create(heapsize, coentry);
 }
 
 cothread_t co_create(unsigned int heapsize, void (*coentry)(void)) {
@@ -42,6 +42,10 @@ void co_delete(cothread_t cothread) {
 }
 
 void co_switch(cothread_t cothread) {
+  if(!co_active_) {
+    ConvertThreadToFiber(0);
+    co_active_ = GetCurrentFiber();
+  }
   co_active_ = cothread;
   SwitchToFiber(cothread);
 }
