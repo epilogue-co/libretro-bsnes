@@ -286,6 +286,8 @@ auto Interface::cheats(const vector<string>& list) -> void {
     bool found = false;
     for(auto& oldCode : oldCheat.codes) {
       if(newCode == oldCode) {
+        newCode.enable = oldCode.enable;
+        newCode.restore = oldCode.restore;
         found = true;
         break;
       }
